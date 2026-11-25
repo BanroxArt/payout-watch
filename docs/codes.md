@@ -38,7 +38,7 @@ the hold.
 | `PW-NONCE-REPLAY` | I | high | CIAD-0058 | request nonce reused on the same credential |
 | `PW-TS-SKEW` | I | medium | CIAD-0058 | signed timestamp outside the allowed skew |
 | `PW-ATTEST-FAIL` | I | high | CIAD-0058 | client call without a passing app attestation |
-| `PW-FETCHER-SOURCE` | I | critical | CIAD-0058 | call from a shared third-party fetcher pool |
+| `PW-FETCHER-SOURCE` | I | critical | CIAD-0058 | call from a third-party fetcher IP pool |
 | `PW-HOSTING-SOURCE` | I | medium | CIAD-0046 | call from hosting infrastructure |
 | `PW-NONPROD-SOURCE` | I | critical | CIAD-0058 | production call from a non-production network |
 | `PW-CRED-NEW-ORIGIN` | I | high | FBI FLASH | credential used from previously unseen infrastructure |
@@ -68,7 +68,7 @@ the hold.
 | `PW-CTL-MICRO-PROBE` | P | high | CIAD-0058 | no rule for micro-value tests followed by large |
 | `PW-CTL-SIGNING` | P | high | CIAD-0058 | no request signing with nonce and timestamp |
 | `PW-CTL-ATTESTATION` | P | medium | CIAD-0058 | no app attestation or certificate pinning |
-| `PW-CTL-FETCHER-ALLOWLIST` | P | critical | CIAD-0058 | shared fetcher pools on an IP allowlist |
+| `PW-CTL-FETCHER-ALLOWLIST` | P | critical | CIAD-0058 | third-party fetcher IP pools on an IP allowlist |
 | `PW-CTL-NONPROD` | P | critical | CIAD-0058 | non-production shares credentials or paths |
 | `PW-CTL-RECON` | P | medium | CIAD-0046 | reconciliation not near real time |
 | `PW-CTL-LOG-RETENTION` | P | medium | CIAD-0046 | log retention under 180 days |

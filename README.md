@@ -2,8 +2,8 @@
 
 Find unauthorized payouts made through your own payment and disbursement APIs: the test payout
 before the big one, the reference ID that matches no loan, the debit that skipped its validation
-stages, the partner key used from a shared fetcher pool on Thanksgiving night, and the bank debit
-that never touched your systems at all.
+stages, API credentials used from third-party fetcher IP pools, and the bank debit that never
+touched your systems at all.
 
 Built and maintained by Art Akopian, CEO of [Banrox](https://banrox.com).
 
@@ -11,31 +11,33 @@ Engineering checklist, not legal advice.
 
 ## Why
 
-India's CERT-In has published two Critical advisories on one campaign against lenders, fintechs,
-payment aggregators and wallet operators:
+India's CERT-In has published two Critical advisories on one campaign against NBFCs, digital
+lenders, fintechs, PSPs and wallets, and, in the later update, payment aggregators and crypto
+exchanges. The public advisories give no loss totals.
 
 - [CIAD-2026-0046](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0046)
   (October 9, 2026). Attackers steal payment-gateway and partner-bank API credentials and call the
   disbursal API directly "from within the entities' own whitelisted infrastructure", which skips
-  loan creation, KYC, sanction, beneficiary verification and per-transaction limits. The payouts
-  carry dummy reference IDs and land in mule accounts at several banks.
+  loan creation, KYC, loan sanction (approved records, not sanctions screening), beneficiary
+  verification and per-transaction limits. The payouts carry dummy reference IDs and land in mule
+  accounts at several banks.
 - [CIAD-2026-0058](https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0058)
   (November 4, 2026). The actor, now named CRAFTY FALCON, uses AI offensive frameworks (ARTEX,
-  PentAGI, Cairn, CyberStrikeAI), "operates at machine speed", sends "Micro-value test transactions
-  (such as Rs. 1)" before large transfers, gets past IP allowlists through "whitelisted third-party
-  fetcher IP pools", comes back after incomplete remediation, and times attacks "to coincide with
-  holidays, weekends and other low-monitoring windows".
+  PentAGI, Cairn, CyberStrikeAI) and "operates at machine speed". This update, not the October
+  advisory, is the source for entry through internet-exposed UAT/staging, "Micro-value test
+  transactions (such as Rs. 1)" before large transfers, and attacks timed "to coincide with
+  holidays, weekends and other low-monitoring windows". It also describes IP allowlists bypassed
+  through "whitelisted third-party fetcher IP pools", and entities re-targeted after incomplete
+  remediation.
 
-The FBI's [FLASH-20261113-001](https://www.ic3.gov/CSA/2026/261113.pdf) (November 13, 2026) covers
-the same framework family against US and global targets, including financial services, and asks
-for "rate limits, recipient limits, transaction thresholds" on high-impact business APIs.
+The FBI's [FLASH-20261113-001](https://www.ic3.gov/CSA/2026/261113.pdf) (November 13, 2026) is
+related guidance on machine-speed attacks. It is a general overview of the ARTEX framework and
+does not mention these incidents. It asks for "rate limits, recipient limits, transaction
+thresholds" on high-impact business APIs.
 
 The public advisories carry no indicators; those went out under restricted TLP. What they do give
 is a precise list of behaviours and controls. Behaviours outlast IP addresses, so this tool checks
 for the behaviours.
-
-US Thanksgiving is a federal holiday followed by a weekend. If your payout APIs are reachable from
-the internet, that is the kind of window the advisory describes.
 
 ## What it does
 
@@ -63,8 +65,9 @@ Transaction (T):
   `PW-PROBE` on its own.
 - **Reference IDs** with no approved record, a different amount or beneficiary, or already paid
   (`PW-REF-*`).
-- **Skipped stages**: a debit whose flow has no successful `validate` and `sanction` (or whatever
-  `stage_order` says) inside `stage_ttl_minutes`, in order (`PW-STAGE-SKIP`).
+- **Skipped stages**: a debit whose flow has no successful `validate` and `sanction` (loan
+  sanction / approved records, or whatever `stage_order` says) inside `stage_ttl_minutes`, in
+  order (`PW-STAGE-SKIP`).
 - **Beneficiary** missing from the register, never validated, failed name match, or still inside
   the cooling period (`PW-BENEF-*`, `PW-COOLING`).
 - **Ceilings** per transaction and per credential per local day, with per-credential overrides
@@ -73,7 +76,7 @@ Transaction (T):
 - **Settlement** instructions without an independent checker (`PW-SETTLE-NO-CHECKER`).
 
 Identity and request integrity (I): missing or invalid signatures, nonce replay, signed-timestamp
-skew, failed app attestation, calls from a shared fetcher pool, from hosting ASNs, from
+skew, failed app attestation, calls from third-party fetcher IP pools, from hosting ASNs, from
 non-production networks, from infrastructure a credential has never used, with a revoked or rotated
 credential, or with a static credential older than `static_max_age_days`.
 
@@ -87,7 +90,7 @@ The full table with sources is in [docs/codes.md](docs/codes.md).
 
 ## Worked example
 
-`examples/` holds a synthetic lender: a loan service that validates, sanctions and debits about 30
+`examples/` holds a synthetic lender: a loan service that validates, records a loan sanction and debits about 30
 loans a day from known networks with signed requests, a merchant settlement service, and two weeks
 of baseline history. Planted on the evening of Thursday, November 26, 2026 (US Eastern) is the
 pattern from the advisories. Regenerate it with `python3 examples/make_examples.py`.
@@ -113,9 +116,9 @@ credential lms-svc-old
 ```
 
 Every one of the 169 ordinary loan disbursements passes. All 13 attack debits are held, each with
-several independent reasons (fetcher pool, unsigned, orphan reference, skipped stages, unknown
-beneficiary, machine-speed burst, Thanksgiving Day). The rotated key coming back from a UAT network
-the next morning is its own incident.
+several independent reasons (third-party fetcher IP pool, unsigned, orphan reference, skipped
+stages, unknown beneficiary, machine-speed burst, Thanksgiving Day). The rotated API credentials
+coming back from a UAT network the next morning is its own incident.
 
 The two payouts the attacker made straight through the partner bank never appear in the logs. Only
 the statement shows them:

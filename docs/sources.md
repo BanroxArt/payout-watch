@@ -9,10 +9,13 @@ codes marked "own" are this tool's choices.
 Entities". Severity Critical.
 https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0046
 
+The advisory names NBFCs, digital lenders, fintechs, PSPs and wallets. It gives no loss totals.
+
 What it describes: attackers "steal payment aggregator/gateway and partner-bank API credentials,
 and invoke disbursal/fund-transfer APIs directly from within the entities' own whitelisted
 infrastructure, completely bypassing application-level controls such as loan creation, KYC,
-sanction, beneficiary verification, balance sufficiency and per-transaction limits." The
+sanction, beneficiary verification, balance sufficiency and per-transaction limits." In that
+sentence, "sanction" means loan sanction and approved records, not sanctions screening. The
 fraudulent transactions "carry dummy reference identifiers, exceed per-transaction limits, and
 credit funds to attacker-controlled mule accounts across multiple banks." "Attacker IPs are
 predominantly associated with hosting infrastructure." The interval between initial compromise and
@@ -47,6 +50,9 @@ Recommendations used here, verbatim:
 "Escalation of AI-Driven Attacks on BFSI Entities by Threat Actor "CRAFTY FALCON"". Severity
 Critical. Update to CIAD-2026-0046.
 https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0058
+
+This update also names payment aggregators and crypto exchanges. UAT/staging access, the Rs. 1
+test payouts, and holiday timing come from this advisory, not from CIAD-2026-0046.
 
 What it describes: an actor that "operates at machine speed and strikes by invoking the victim's
 own payment and disbursement APIs"; entities "deliberately re-targeted, including after incomplete
@@ -92,6 +98,9 @@ Recommendations used here, verbatim:
 
 "Threat Overview of ARTEX Autonomous Penetration Testing Framework".
 https://www.ic3.gov/CSA/2026/261113.pdf
+
+This FLASH is a general overview of the ARTEX framework. It does not mention the CERT-In
+incidents. It is included here as related guidance on machine-speed attacks.
 
 Used for: "evidence of authentication from previously unseen infrastructure" (PW-CRED-NEW-ORIGIN);
 "Compressed bursts of activity; high volumes of failed attempts with iterative, incremental

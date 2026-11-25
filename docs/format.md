@@ -16,7 +16,7 @@ are required for every call; a debit also needs `amount`, `currency` and `benefi
 | `credential` | string | API key, client ID or service account that authenticated the call |
 | `api` | string | route or operation name |
 | `kind` | `payout`, `settlement` or anything else | `payout`/`settlement` calls at stage `debit` (or with no stage) move money |
-| `stage` | string | for multi-stage flows: `validate`, `sanction`, ..., `debit` |
+| `stage` | string | for multi-stage flows: `validate`, `sanction` (loan sanction / approved records, not sanctions screening), ..., `debit` |
 | `flow` | string | identifier shared by every stage of one disbursement |
 | `status` | integer | HTTP status; 2xx counts as executed |
 | `source_ip` | IPv4 or IPv6 | client address as the gateway saw it |
@@ -40,7 +40,7 @@ timestamp, then id. `Watch.observe` (the streaming API) needs them in order.
 
 ## Approved records (CSV)
 
-`reference,amount,currency,beneficiary`: what your loan or settlement system actually sanctioned.
+`reference,amount,currency,beneficiary`: what your loan or settlement system actually sanctioned (loan sanction / approved records, not sanctions screening).
 
 ## Beneficiary register (CSV)
 
