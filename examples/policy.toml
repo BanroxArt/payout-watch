@@ -1,0 +1,44 @@
+# Example policy for the synthetic lender. Every number here is a starting point
+# to tune on your own history, not a recommendation from the advisories.
+[policy]
+timezone = "America/New_York"
+probe_window_hours = 72
+cooling_hours = 24
+velocity_count = 12
+velocity_window_minutes = 10
+fanout_beneficiaries = 4
+fanout_banks = 3
+fanout_window_minutes = 60
+stage_order = ["validate", "sanction", "debit"]
+stage_ttl_minutes = 30
+ts_skew_seconds = 300
+machine_calls = 20
+machine_median_gap_seconds = 1.5
+dup_window_seconds = 5
+fail_run = 8
+fail_window_minutes = 15
+origin_learning_hours = 72
+static_max_age_days = 90
+night = ["22:00", "06:00"]
+extra_low_coverage_dates = ["2026-11-27", "2026-12-24", "2026-12-31"]
+fetcher_cidrs = ["192.0.2.0/25"]
+nonprod_cidrs = ["203.0.113.0/26"]
+hosting_asns = [64511]
+
+[thresholds.USD]
+micro_max = "5.00"
+large_min = "1000.00"
+txn_ceiling = "25000.00"
+day_ceiling = "40000.00"
+
+[thresholds.INR]
+micro_max = "10"
+large_min = "50000"
+
+# Per-credential ceilings replace the defaults above for that credential.
+[limits.lms-svc.USD]
+day_ceiling = "400000.00"
+
+[limits.settle-svc.USD]
+txn_ceiling = "50000.00"
+day_ceiling = "250000.00"

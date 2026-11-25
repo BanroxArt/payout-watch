@@ -1,0 +1,29 @@
+# payout-watch
+
+> Find unauthorized payouts made through your own payment and disbursement APIs, following CERT-In CIAD-2026-0046 (Oct 9, 2026) and CIAD-2026-0058 "CRAFTY FALCON" (Nov 4, 2026) and FBI FLASH-20261113-001 on ARTEX (Nov 13, 2026): micro-value test payouts followed by large ones, reference IDs with no approved record, debits that skip validation stages, stolen or rotated credentials used from shared fetcher pools, hosting or non-production networks, machine-speed bursts and iterative failures, activity in holiday and weekend windows, and bank debits missing from system records. Streaming detector with hold, review or pass per debit; statement reconciliation; control gap list with verbatim advisory quotes. Standard library only; no network calls. Engineering checklist, not legal advice.
+
+Tested on synthetic data only. Every finding code names its source.
+
+Built and maintained by Art Akopian, CEO of Banrox (https://banrox.com).
+
+## Docs
+
+- [README.md](https://github.com/BanroxArt/payout-watch/blob/main/README.md): Why, rules, worked example, tuning and limits.
+- [docs/codes.md](https://github.com/BanroxArt/payout-watch/blob/main/docs/codes.md): Every finding code, family, severity, source; default thresholds.
+- [docs/format.md](https://github.com/BanroxArt/payout-watch/blob/main/docs/format.md): API call, approved record, register, inventory, statement, policy and controls formats.
+- [docs/sources.md](https://github.com/BanroxArt/payout-watch/blob/main/docs/sources.md): Primary sources with the quoted passages, and what is this tool's own.
+- [SKILL.md](https://github.com/BanroxArt/payout-watch/blob/main/SKILL.md): Agent skill for running a review.
+
+## Source
+
+- [detect.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/detect.py): Streaming detector, rules, decisions.
+- [reconcile.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/reconcile.py): Two-pass statement matching.
+- [posture.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/posture.py): Control checks with advisory quotes.
+- [windows.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/windows.py): Low-coverage windows, DST-safe.
+- [model.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/model.py): Input parsing and policy.
+- [codes.py](https://github.com/BanroxArt/payout-watch/blob/main/src/payoutwatch/codes.py): Code registry and sources.
+
+## Optional
+
+- [examples/](https://github.com/BanroxArt/payout-watch/tree/main/examples): Generator and synthetic lender with a planted Thanksgiving-night attack.
+- [CHANGELOG](https://github.com/BanroxArt/payout-watch/blob/main/CHANGELOG.md): Notable changes.

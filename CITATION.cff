@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using these metadata.
+type: software
+title: payout-watch
+abstract: >-
+  Finds unauthorized payouts made through an institution's own payment and disbursement APIs,
+  following CERT-In advisories CIAD-2026-0046 (October 9, 2026) and CIAD-2026-0058 (November 4,
+  2026) and FBI FLASH-20261113-001 (November 13, 2026): micro-value test payouts followed by large
+  ones, reference identifiers with no approved record, debits that skip validation stages, stolen
+  or rotated credentials used from shared fetcher pools, hosting or non-production networks,
+  machine-speed bursts, activity in low-monitoring windows, and bank debits missing from system
+  records. Engineering checklist, not legal advice. Tested on synthetic data only.
+authors:
+  - family-names: Akopian
+    given-names: Art
+    affiliation: Banrox Inc.
+    email: opensource@banrox.com
+repository-code: https://github.com/BanroxArt/payout-watch
+license: MIT
+version: 0.1.0
+date-released: 2026-11-25
+keywords:
+  - fraud-prevention
+  - payments
+  - disbursement
+  - api-security
+  - reconciliation
+  - incident-response
+  - fintech

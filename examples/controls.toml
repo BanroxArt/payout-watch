@@ -1,0 +1,29 @@
+# Example control inventory. true means the control is in place.
+[controls]
+mfa_payment_and_bank_apis = true
+api_inventory_reviewed_days = 200
+deprecated_apis_live = true
+static_token_max_age_days = 3650
+stage_binding = "order_only"
+maker_checker_all_fund_movement = false
+reject_unknown_references = false
+txn_ceiling_at_api = true
+day_ceiling_at_api = false
+beneficiary_validation = "penny_drop"
+velocity_limits = true
+new_beneficiary_cooling_hours = 0
+micro_probe_rule = false
+request_signing_nonce_timestamp = true
+server_side_validation = true
+app_attestation = false
+certificate_pinning = true
+fetcher_pools_on_allowlist = true
+nonprod_shares_credentials = true
+nonprod_network_path_to_prod = false
+reconciliation_interval_minutes = 1440
+log_retention_days = 90
+egress_allowlisted = false
+holiday_monitoring_plan = false
+llm_egress_monitoring = false
+canary_credentials = false
+settlement_maker_checker_and_recon = true
